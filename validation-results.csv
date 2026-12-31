@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input (supplied 24-row practice dataset),All 24 records validate; output includes unit and threshold_exceeded,24 records read; 24 output records; errors=0,PASS,evidence/normal-run.json; output/sensor-monitor-output.csv
+T02,"Empty input (header present, zero records)",Valid empty dataset; zero output records and no validation errors,records=0; output=0; errors=[],PASS,evidence/validation-log.txt
+T03,Constraint violation (synthetic negative voltage value),Reject record because value must be non-negative,line 2: 'value' must be a finite non-negative number,PASS,evidence/validation-log.txt

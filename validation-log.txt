@@ -1,0 +1,40 @@
+VALIDATION LOG — Sensor Monitor (Simulated)
+Python: 3.13.5
+Input: data/practice-data.csv (supplied fictional practice input)
+
+T01 NORMAL INPUT
+Command: python src/sensor_monitor.py data/practice-data.csv -o output/sensor-monitor-output.csv
+Exit code: 0
+Observed stdout:
+{
+  "valid": true,
+  "records_read": 24,
+  "errors": []
+}
+Observed stderr: Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+Output file exists: True
+Output row count: 24
+
+T02 EMPTY INPUT
+Input: zero rows with the documented six-field header.
+Expected: accepted empty dataset, no rows emitted.
+Observed: records=0, output_rows=0, errors=0.
+Result: PASS
+
+T03 CONSTRAINT VIOLATION
+Input: synthetic record SYNTH-NEG-001, sensor=voltage, value=-1, threshold=10.
+Expected: reject negative value.
+Observed errors:
+- line 2: 'value' must be a finite non-negative number
+Result: PASS
+
+All synthetic records in T03 are test-only and are not represented as supplied practice data.
